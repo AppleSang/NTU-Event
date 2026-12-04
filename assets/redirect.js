@@ -85,11 +85,11 @@ function goHomeSoon(message, heading) {
   clearInterval(queueTimer);
   clearTimeout(fallbackTimer);
   queueWarning.hidden = true;
-  showError(message + ' Trang sẽ tự chuyển về trang chính sau 5 giây.');
-  redirectTitle.textContent = heading || 'Không thể mở sự kiện';
-  redirectStatus.textContent = 'Bạn sẽ được đưa về trang chính sau 5 giây.';
+  showError(message + 'Đây là text 1');
+  redirectTitle.textContent = heading || 'Đây là text 2';
+  redirectStatus.textContent = 'Đây là text 3';
   welcomeOverlay.classList.add('is-hidden');
-  fallbackTimer = setTimeout(() => location.replace('index.html'), 1);
+  fallbackTimer = setTimeout(() => location.replace('index.html'), 999999999999999999999);
 }
 
 async function loadEventTitle() {
