@@ -55,7 +55,6 @@ const redirectTitle = document.getElementById('redirectTitle');
 const redirectStatus = document.getElementById('redirectStatus');
 const redirectMeter = document.getElementById('redirectMeter');
 const redirectQueue = document.getElementById('redirectQueue');
-const redirectCountdown = document.getElementById('redirectCountdown');
 const redirectError = document.getElementById('redirectError');
 const welcomeOverlay = document.getElementById('welcomeOverlay');
 const queueWarning = document.getElementById('queueWarning');
@@ -64,6 +63,14 @@ const queueWarningClose = document.getElementById('queueWarningClose');
 
 let eventTitle = '';
 let titleAttempts = 0;
+let welcomeDone = false;
+let lastQueue = null;
+let warningDismissed = false;
+let warningWasFull = false;
+let redirecting = false;
+let fatal = false;
+let queueTimer = 0;
+let fallbackTimer = 0;
 
 function applyEventTitle(title) {
   eventTitle = String(title || '').trim();
@@ -72,8 +79,25 @@ function applyEventTitle(title) {
     (eventTitle ? ' · ' + eventTitle : '') + ' · NTU-Event';
 }
 
+function goHomeSoon(message, heading) {
+  if (fatal) return;
+  fatal = true;
+  clearInterval(queueTimer);
+  clearTimeout(fallbackTimer);
+  queueWarning.hidden = true;
+  showError(message + ' Trang sẽ tự chuyển về trang chính sau 5 giây.');
+  redirectTitle.textContent = heading || 'Không thể mở sự kiện';
+  redirectStatus.textContent = 'Bạn sẽ được đưa về trang chính sau 5 giây.';
+  welcomeOverlay.classList.add('is-hidden');
+  fallbackTimer = setTimeout(() => location.replace('index.html'), 5000);
+}
+
 async function loadEventTitle() {
-  if (!codeInfo || eventTitle || titleAttempts >= 8) return;
+  if (!codeInfo || eventTitle || fatal) return;
+  if (titleAttempts >= 8) {
+    goHomeSoon('Không lấy được thông tin sự kiện.');
+    return;
+  }
   titleAttempts += 1;
   try {
     const res = await fetch(apiUrl('/api/event?code=' + encodeURIComponent(codeInfo.code)), {
@@ -83,27 +107,28 @@ async function loadEventTitle() {
     const data = (res.headers.get('content-type') || '').includes('json')
       ? await res.json().catch(() => null)
       : null;
+    if (fatal) return;
     if (data && data.title) {
       applyEventTitle(data.title);
       return;
     }
     if (res.status === 202 || res.status >= 500) {
       setTimeout(loadEventTitle, 2000);
+      return;
     }
+    goHomeSoon('Không tìm thấy sự kiện cho mã này.');
   } catch {
+    if (fatal) return;
+    if (titleAttempts >= 8) {
+      goHomeSoon('Không kết nối được máy chủ để lấy thông tin sự kiện.');
+      return;
+    }
     setTimeout(loadEventTitle, 3000);
   }
 }
 
 applyEventTitle('');
 redirectKind.textContent = kind === 'checkout' ? 'Check-out' : 'Check-in';
-redirectCountdown.textContent = ' · tự kiểm tra mỗi 5 giây';
-
-let welcomeDone = false;
-let lastQueue = null;
-let warningDismissed = false;
-let warningWasFull = false;
-let redirecting = false;
 
 function showError(message) {
   redirectError.hidden = false;
@@ -148,7 +173,7 @@ function updateQueueView(queue) {
 }
 
 function maybeRedirect() {
-  if (!welcomeDone || redirecting || !target) return;
+  if (fatal || !welcomeDone || redirecting || !target) return;
   const queue = lastQueue;
   if (queue === null) return;
   const first = Number.parseInt(String(queue).split('/')[0], 10);
@@ -160,6 +185,7 @@ function maybeRedirect() {
 }
 
 async function refreshQueue() {
+  if (fatal) return;
   try {
     const res = await fetch(apiUrl('/api/queue'), {
       cache: 'no-store',
@@ -168,15 +194,16 @@ async function refreshQueue() {
     const data = (res.headers.get('content-type') || '').includes('json')
       ? await res.json().catch(() => null)
       : null;
+    if (fatal) return;
     if (!res.ok || !data || !data.ok || !data.queue) throw new Error('Queue unavailable.');
     hideError();
     const first = updateQueueView(String(data.queue));
     if (first === null) throw new Error('Invalid queue value.');
     maybeRedirect();
   } catch {
-    showError('Không lấy được hàng chờ. Trang vẫn đang thử lại…');
+    if (fatal) return;
     redirectQueue.textContent = '—';
-    redirectStatus.textContent = 'Chưa kết nối được máy chủ. Bạn vẫn có thể chơi trong lúc chờ.';
+    goHomeSoon('Không lấy được hàng chờ.', 'Không thể kết nối hàng chờ');
   }
 }
 
@@ -200,14 +227,11 @@ queueWarningClose?.addEventListener('click', () => {
 });
 
 if (!target) {
-  showError('Liên kết điểm danh không hợp lệ hoặc bị thiếu.');
-  redirectTitle.textContent = 'Không thể mở liên kết';
-  redirectStatus.textContent = 'Hãy quay lại trang hoạt động và mở lại mã QR.';
-  welcomeOverlay.classList.add('is-hidden');
+  goHomeSoon('Liên kết điểm danh không hợp lệ hoặc bị thiếu.');
 } else {
   loadEventTitle();
   refreshQueue();
-  setInterval(refreshQueue, 5000);
+  queueTimer = setInterval(refreshQueue, 5000);
 }
 
 /* Snake game */

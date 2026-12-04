@@ -54,7 +54,6 @@ const QR_LABEL = { checkin: 'Check-in', checkout: 'Check-out' };
 const QR_COLORS = { checkin: '#15803d', checkout: '#c0261c', donate: '#1d1d1f' };
 const QR_QUIET_MODULES = 4;
 const DONATE_QR = '00020101021138560010A0000007270126000697040301120501608008250208QRIBFTTA5303704540105802VN62260822Ung ho du an NTU_Event6304BC06';
-const DONATE_MEMO = 'Ung ho du an NTU_Event';
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const recentToasts = new Map();
 let lastFocus = null;
@@ -260,8 +259,6 @@ let donateQrReady = false;
 function initDonateQr() {
   if (donateQrReady || !donateQr) return;
   donateQrReady = true;
-  const memo = document.querySelector('.donate-ref');
-  if (memo) memo.textContent = DONATE_MEMO;
   try {
     if (typeof qrcode !== 'function') throw new Error('QR library unavailable.');
     donateQr.src = qrDataUrl(DONATE_QR, 'donate', 10, QR_QUIET_MODULES);
@@ -645,6 +642,21 @@ function durationText(ms) {
   return minutes + ' phút';
 }
 
+function deadlineRemainingText(stamp, now) {
+  if (!Number.isFinite(stamp)) return '';
+  const ms = stamp - (now == null ? Date.now() : now);
+  if (ms <= 0) return 'Đã hết hạn';
+  return 'Còn ' + durationText(ms);
+}
+
+function registrationDeadlineHtml(value) {
+  const text = String(value || '').trim();
+  if (!text) return '';
+  const stamp = parseVietnamTime(text);
+  if (stamp == null) return esc(text);
+  return esc(text) + ' - <span class="deadline-remaining" data-deadline="' + stamp + '">' + esc(deadlineRemainingText(stamp)) + '</span>';
+}
+
 function fallbackStatusInfo(item) {
   if (item.status === 'upcoming') {
     if (item.daysLeft === 0) return { kind: 'upcoming', text: 'Hôm nay' };
@@ -858,7 +870,9 @@ function renderDetail(item) {
     rows.push(detailRowHtml('clock', 'Thời gian', esc(detail.timeRange.start) + ' → ' + esc(detail.timeRange.end)));
   }
   rows.push(detailRowHtml('pin', 'Địa điểm', esc(detail.location)));
-  rows.push(detailRowHtml('calendar', 'Đăng ký', esc(detail.registrationWindow || detail.registrationDeadline)));
+  rows.push(detailRowHtml('calendar', 'Hạn đăng ký', detail.registrationDeadline
+    ? registrationDeadlineHtml(detail.registrationDeadline)
+    : esc(detail.registrationWindow)));
   rows.push(detailRowHtml('sparkles', 'Hình thức', esc(detail.format)));
   rows.push(detailRowHtml('sparkles', 'Đơn vị', esc(detail.unit)));
   rows.push(detailRowHtml('users', 'Số lượng', detailCapacityText(detail)));
@@ -945,6 +959,9 @@ function refreshStatusLabels() {
     if (text) text.textContent = info.text;
     pill.className = 'pill status-' + info.kind;
   });
+  document.querySelectorAll('[data-deadline]').forEach((node) => {
+    node.textContent = deadlineRemainingText(Number(node.getAttribute('data-deadline')), now);
+  });
   updateDetailStatus();
 }
 
@@ -976,7 +993,9 @@ function cardHtml(item, index) {
     addRow('clock', 'Thời gian', esc(detail.timeRange.start) + ' → ' + esc(detail.timeRange.end));
   }
   addRow('pin', 'Địa điểm', esc(detail.location));
-  addRow('calendar', 'Hạn đăng ký', esc(detail.registrationDeadline));
+  addRow('calendar', 'Hạn đăng ký', detail.registrationDeadline
+    ? registrationDeadlineHtml(detail.registrationDeadline)
+    : esc(detail.registrationWindow));
 
   const qrTiles = [];
   [['checkin', detail.checkinUrl], ['checkout', detail.checkoutUrl]].forEach(([kind, rawLink]) => {
