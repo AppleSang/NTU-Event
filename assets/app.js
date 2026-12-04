@@ -268,6 +268,18 @@ function initDonateQr() {
   }
 }
 
+function initDonateWatermark() {
+  const layer = document.querySelector('.donate-watermark');
+  if (!layer || layer.childElementCount) return;
+  const text = Array(8).fill('AppleSang').join(' · ');
+  for (let i = 0; i < 18; i += 1) {
+    const line = document.createElement('span');
+    line.className = 'watermark-line ' + (i % 2 ? 'up' : 'down');
+    line.textContent = text;
+    layer.append(line);
+  }
+}
+
 function normalizeDonors(data) {
   const list = Array.isArray(data)
     ? data
@@ -1361,6 +1373,7 @@ if (isActivities) {
   }, 5 * 60 * 1000);
 } else {
   hideLoadingScreen();
+  initDonateWatermark();
   if (donateQr) {
     initDonateQr();
     loadLeaderboard();
