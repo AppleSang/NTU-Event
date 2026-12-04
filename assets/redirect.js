@@ -88,7 +88,7 @@ function goHomeSoon(message, heading) {
   showError(message + ' Để quay lại trang chủ ấn nút bên dưới');
   redirectTitle.textContent = heading || 'Snake';
   redirectStatus.textContent = 'Vì link bị hỏng rồi nên không chuyển đi đâu cả, bạn lướt xuống dưới đi!';
-  redirectKind.textContent = 'Mini Game;
+  redirectKind.textContent = 'Mini Game';
   welcomeOverlay.classList.add('is-hidden');
   fallbackTimer = setTimeout(() => location.replace('index.html'), 567890);
 }
