@@ -1,9 +1,53 @@
 const API_BASE = window.NTU_API_BASE || 'http://127.0.0.1:12345';
 const apiUrl = (path) => API_BASE + path;
 const params = new URLSearchParams(location.search);
-const rawTarget = params.get('to') || '';
-const kind = params.get('kind') === 'checkout' ? 'checkout' : 'checkin';
-const eventTitle = (params.get('title') || '').trim();
+const rawCode = params.get('code') || '';
+
+function parseEventCode(value) {
+  let code = String(value || '').trim();
+  if (!code) return null;
+  if (/^https?:\/\//i.test(code)) {
+    try {
+      code = new URL(code).searchParams.get('hdnk') || '';
+    } catch {
+      return null;
+    }
+  } else if (code.includes('hdnk=')) {
+    code = code.slice(code.indexOf('hdnk=') + 'hdnk='.length);
+  }
+  try {
+    code = decodeURIComponent(code);
+  } catch {}
+  code = code.replace(/\s+/g, '');
+  if (code.startsWith('hdnk')) code = code.slice(4);
+  if (!code) return null;
+
+  const padded = code
+    .replace(/-/g, '+')
+    .replace(/_/g, '/')
+    .padEnd(Math.ceil(code.length / 4) * 4, '=');
+
+  let decoded = '';
+  try {
+    decoded = atob(padded);
+  } catch {
+    return null;
+  }
+
+  const match = /^(in|out)(\d+)$/.exec(decoded);
+  if (!match) return null;
+  return {
+    code,
+    kind: match[1] === 'out' ? 'checkout' : 'checkin',
+    eventId: match[2],
+  };
+}
+
+const codeInfo = parseEventCode(rawCode);
+const kind = codeInfo ? codeInfo.kind : 'checkin';
+const target = codeInfo
+  ? 'https://qr-ntu.connections.com.vn/?hdnk=hdnk' + codeInfo.code
+  : '';
 
 const redirectEvent = document.getElementById('redirectEvent');
 const redirectKind = document.getElementById('redirectKind');
@@ -18,18 +62,42 @@ const queueWarning = document.getElementById('queueWarning');
 const warningQueue = document.getElementById('warningQueue');
 const queueWarningClose = document.getElementById('queueWarningClose');
 
-let target = '';
-if (rawTarget) {
-  try {
-    const parsed = new URL(rawTarget, location.href);
-    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') target = parsed.href;
-  } catch {}
+let eventTitle = '';
+let titleAttempts = 0;
+
+function applyEventTitle(title) {
+  eventTitle = String(title || '').trim();
+  redirectEvent.textContent = eventTitle || 'Hoạt động NTU';
+  document.title = (kind === 'checkout' ? 'Check-out' : 'Check-in') +
+    (eventTitle ? ' · ' + eventTitle : '') + ' · NTU-Event';
 }
 
-redirectEvent.textContent = eventTitle || 'Hoạt động NTU';
+async function loadEventTitle() {
+  if (!codeInfo || eventTitle || titleAttempts >= 8) return;
+  titleAttempts += 1;
+  try {
+    const res = await fetch(apiUrl('/api/event?code=' + encodeURIComponent(codeInfo.code)), {
+      cache: 'no-store',
+      headers: { accept: 'application/json' },
+    });
+    const data = (res.headers.get('content-type') || '').includes('json')
+      ? await res.json().catch(() => null)
+      : null;
+    if (data && data.title) {
+      applyEventTitle(data.title);
+      return;
+    }
+    if (res.status === 202 || res.status >= 500) {
+      setTimeout(loadEventTitle, 2000);
+    }
+  } catch {
+    setTimeout(loadEventTitle, 3000);
+  }
+}
+
+applyEventTitle('');
 redirectKind.textContent = kind === 'checkout' ? 'Check-out' : 'Check-in';
 redirectCountdown.textContent = ' · tự kiểm tra mỗi 5 giây';
-document.title = (kind === 'checkout' ? 'Check-out' : 'Check-in') + (eventTitle ? ' · ' + eventTitle : '') + ' · NTU-Event';
 
 let welcomeDone = false;
 let lastQueue = null;
@@ -137,6 +205,7 @@ if (!target) {
   redirectStatus.textContent = 'Hãy quay lại trang hoạt động và mở lại mã QR.';
   welcomeOverlay.classList.add('is-hidden');
 } else {
+  loadEventTitle();
   refreshQueue();
   setInterval(refreshQueue, 5000);
 }
@@ -217,8 +286,10 @@ function setDirection(next) {
 function tick() {
   if (!running) return;
   direction = pendingDirection;
-  const head = { x: snake[0].x + direction.x, y: snake[0].y + direction.y };
-  if (head.x < 0 || head.y < 0 || head.x >= GRID || head.y >= GRID) return endGame();
+  const head = {
+    x: (snake[0].x + direction.x + GRID) % GRID,
+    y: (snake[0].y + direction.y + GRID) % GRID,
+  };
   if (snake.some((part) => part.x === head.x && part.y === head.y)) return endGame();
   snake.unshift(head);
   if (head.x === food.x && head.y === food.y) {

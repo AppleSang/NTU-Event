@@ -18,20 +18,6 @@
     <img src="assets/ntu-logo-192.png" width="192" height="192" alt="NTU" />
   </div>
   <p id="loadingStatus" class="loading-status">Đang kết nối máy chủ…</p>
-  <div class="loading-snake" role="application" aria-label="Trò chơi rắn trong lúc chờ dữ liệu">
-    <div class="loading-snake-head">
-      <span>Snake</span>
-      <span>Điểm: <strong id="loadingSnakeScore">0</strong></span>
-    </div>
-    <div class="loading-snake-stage">
-      <canvas id="loadingSnakeCanvas" width="288" height="288" aria-label="Trò chơi rắn"></canvas>
-      <div class="loading-snake-overlay" id="loadingSnakeOverlay">
-        <strong id="loadingSnakeTitle">Sẵn sàng?</strong>
-        <span id="loadingSnakeText">Vuốt hoặc dùng phím mũi tên để chơi trong lúc chờ.</span>
-        <button type="button" id="loadingSnakeStart">Chơi</button>
-      </div>
-    </div>
-  </div>
   <p id="loadingTip" class="loading-tip">Đang chuẩn bị…</p>
 </div>
 <script>
@@ -146,7 +132,6 @@ try {
 
 <script src="assets/config.js"></script>
 <script src="assets/qrcode-generator.js"></script>
-<script src="assets/loading-snake.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

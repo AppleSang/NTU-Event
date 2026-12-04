@@ -109,66 +109,6 @@
     font-weight: 550;
     line-height: 1.5;
   }
-  .loading-snake {
-    width: min(300px, 76vw);
-    padding: 10px;
-    border: 1px solid rgba(155, 188, 15, 0.45);
-    border-radius: 16px;
-    background: rgba(15, 56, 15, 0.35);
-    box-shadow: 0 16px 45px rgba(0, 0, 0, 0.28);
-  }
-  .loading-snake-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin: 0 2px 8px;
-    color: #d9f58a;
-    font-size: 10.5px;
-    font-weight: 650;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  .loading-snake-stage {
-    position: relative;
-    overflow: hidden;
-    border-radius: 9px;
-    background: #9bbc0f;
-  }
-  #loadingSnakeCanvas {
-    display: block;
-    width: 100%;
-    height: auto;
-    image-rendering: pixelated;
-    touch-action: none;
-  }
-  .loading-snake-overlay {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    padding: 16px;
-    background: rgba(15, 56, 15, 0.8);
-    color: #effbcf;
-    text-align: center;
-  }
-  .loading-snake-overlay[hidden] { display: none; }
-  .loading-snake-overlay strong { font-size: 15px; letter-spacing: -0.01em; }
-  .loading-snake-overlay span { max-width: 30ch; color: rgba(239, 251, 207, 0.82); font-size: 11.5px; line-height: 1.45; }
-  .loading-snake-overlay button {
-    margin-top: 4px;
-    padding: 7px 18px;
-    border: 1px solid rgba(239, 251, 207, 0.55);
-    border-radius: 999px;
-    background: #effbcf;
-    color: #0f380f;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-  }
   @media (prefers-reduced-motion: reduce) {
     .loading-logo::before { animation: none; }
     .loading-tip.tip-in { animation: none; }
@@ -178,8 +118,6 @@
     .loading-title { font-size: 18px; }
     .loading-logo { width: clamp(72px, 18vw, 120px); }
     .loading-status { margin-top: -4px; font-size: 12px; }
-    .loading-snake { width: min(240px, 72vw); padding: 8px; border-radius: 13px; }
-    .loading-snake-head { margin-bottom: 6px; font-size: 9.5px; }
     .loading-tip { font-size: 12px; }
   }
 
@@ -1620,8 +1558,7 @@
   html.ui-off .thumb::before,
   html.ui-off .thumb::after,
   html.ui-off .detail-hero-bg,
-  html.ui-off .detail-hero-shade,
-  html.ui-off .loading-logo::before {
+  html.ui-off .detail-hero-shade {
     display: none !important;
   }
   html.ui-off *,
@@ -1635,6 +1572,11 @@
     animation: none !important;
     transition: none !important;
     will-change: auto !important;
+  }
+  html.ui-off .loading-logo::before {
+    display: block !important;
+    filter: blur(22px) !important;
+    opacity: 0.7;
   }
   html.ui-off .topbar,
   html.ui-off .card,

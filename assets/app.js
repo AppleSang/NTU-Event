@@ -109,13 +109,21 @@ function safeUrl(value) {
   }
 }
 
-function redirectUrlFor(value, kind, title) {
+function redirectCodeFor(value) {
   const target = safeUrl(value);
   if (!target) return '';
+  try {
+    const hdnk = new URL(target).searchParams.get('hdnk') || '';
+    return hdnk.startsWith('hdnk') ? hdnk.slice(4) : hdnk;
+  } catch {
+    return '';
+  }
+}
+
+function redirectUrlFor(code) {
+  if (!code) return '';
   const url = new URL('redirect.html', location.href);
-  url.searchParams.set('to', target);
-  url.searchParams.set('kind', kind || 'checkin');
-  if (title) url.searchParams.set('title', title);
+  url.searchParams.set('code', code);
   return url.href;
 }
 
@@ -245,7 +253,6 @@ function hideLoadingScreen() {
     stopLoadingTips();
     stopLoadingTips = null;
   }
-  if (window.NTULoadingSnake) window.NTULoadingSnake.stop();
   loadingScreen?.classList.add('is-hidden');
 }
 
@@ -878,7 +885,7 @@ function renderDetail(item) {
     actions.push('<a class="detail-action primary" href="' + esc(url) + '" target="_blank" rel="noopener">Xem trên cổng trường' + icon('external') + '</a>');
   }
   [['checkin', 'Mã QR Check-in', detail.checkinUrl], ['checkout', 'Mã QR Check-out', detail.checkoutUrl]].forEach(([kind, label, rawLink]) => {
-    const link = redirectUrlFor(rawLink, kind, item.title || '');
+    const link = redirectUrlFor(redirectCodeFor(rawLink));
     if (!link) return;
     actions.push(
       '<button class="detail-action" type="button" data-detail-qr="' + esc(link) + '" data-detail-qr-kind="' + kind + '">' +
@@ -973,7 +980,7 @@ function cardHtml(item, index) {
 
   const qrTiles = [];
   [['checkin', detail.checkinUrl], ['checkout', detail.checkoutUrl]].forEach(([kind, rawLink]) => {
-    const link = redirectUrlFor(rawLink, kind, item.title || '');
+    const link = redirectUrlFor(redirectCodeFor(rawLink));
     if (!link) return;
     qrTiles.push(
       '<button class="qr-tile" type="button" style="--q:' + qrTiles.length + '" data-kind="' + kind + '" data-qr-link="' + esc(link) + '" data-qr-kind="' + kind + '" data-qr-title="' + esc(item.title || '') + '" aria-label="Mở mã QR ' + QR_LABEL[kind] + '">' +
