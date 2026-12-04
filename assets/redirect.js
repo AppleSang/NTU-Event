@@ -85,11 +85,12 @@ function goHomeSoon(message, heading) {
   clearInterval(queueTimer);
   clearTimeout(fallbackTimer);
   queueWarning.hidden = true;
-  showError(message + 'Đây là text 1');
-  redirectTitle.textContent = heading || 'Đây là text 2';
-  redirectStatus.textContent = 'Đây là text 3';
+  showError(message + ' Để quay lại trang chủ ấn nút bên dưới');
+  redirectTitle.textContent = heading || 'Snake';
+  redirectStatus.textContent = 'Vì link bị hỏng rồi nên không chuyển đi đâu cả, bạn lướt xuống dưới đi!';
+  redirectKind.textContent = 'Mini Game;
   welcomeOverlay.classList.add('is-hidden');
-  fallbackTimer = setTimeout(() => location.replace('index.html'), 366700);
+  fallbackTimer = setTimeout(() => location.replace('index.html'), 567890);
 }
 
 async function loadEventTitle() {
