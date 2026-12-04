@@ -89,7 +89,7 @@ function goHomeSoon(message, heading) {
   redirectTitle.textContent = heading || 'Đây là text 2';
   redirectStatus.textContent = 'Đây là text 3';
   welcomeOverlay.classList.add('is-hidden');
-  fallbackTimer = setTimeout(() => location.replace('index.html'), 999999999999999999999);
+  fallbackTimer = setTimeout(() => location.replace('index.html'), 3667);
 }
 
 async function loadEventTitle() {
