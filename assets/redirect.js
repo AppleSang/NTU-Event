@@ -19,10 +19,12 @@ const warningQueue = document.getElementById('warningQueue');
 const queueWarningClose = document.getElementById('queueWarningClose');
 
 let target = '';
-try {
-  const parsed = new URL(rawTarget, location.href);
-  if (parsed.protocol === 'https:' || parsed.protocol === 'http:') target = parsed.href;
-} catch {}
+if (rawTarget) {
+  try {
+    const parsed = new URL(rawTarget, location.href);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') target = parsed.href;
+  } catch {}
+}
 
 redirectEvent.textContent = eventTitle || 'Hoạt động NTU';
 redirectKind.textContent = kind === 'checkout' ? 'Check-out' : 'Check-in';
