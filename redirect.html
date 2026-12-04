@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi" class="ui-off">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f5f5f7" />
+<meta name="description" content="NTU-Event · Đang chờ đến lượt điểm danh." />
+<meta name="apple-mobile-web-app-title" content="NTU-Event" />
+<title>NTU-Event · Đang chờ điểm danh</title>
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="redirect-page" data-page="redirect">
+<div class="welcome-overlay" id="welcomeOverlay" role="status" aria-live="polite">
+  <img src="assets/ntu-logo-192.png" width="192" height="192" alt="NTU" />
+  <p>Cảm ơn bạn đã sử dụng NTU-Event, bạn đang được đi vào điểm danh.</p>
+  <small>Đang kiểm tra hàng chờ…</small>
+</div>
+
+<div class="redirect-wrap">
+  <div class="redirect-top">
+    <div class="brand">
+      <div class="brand-mark">
+        <img src="assets/ntu-logo-192.png" width="192" height="192" alt="Logo Trường Đại học Nha Trang" />
+      </div>
+      <div class="brand-copy">
+        <h1>NTU-Event</h1>
+        <p class="brand-sub">Điểm danh hoạt động</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="redirect-event" id="redirectEvent">Đang chuẩn bị thông tin hoạt động…</p>
+
+  <section class="redirect-card" aria-live="polite">
+    <div class="redirect-status">
+      <p class="redirect-eyebrow" id="redirectKind">Check-in</p>
+      <h1 class="redirect-title" id="redirectTitle">Đang kiểm tra hàng chờ…</h1>
+      <p class="redirect-message" id="redirectStatus">Vui lòng chờ trong giây lát, trang sẽ tự chuyển khi đến lượt.</p>
+      <div class="redirect-meter" aria-hidden="true"><span id="redirectMeter"></span></div>
+      <p class="redirect-meta">Hàng chờ: <strong id="redirectQueue">—</strong><span id="redirectCountdown"></span></p>
+    </div>
+  </section>
+
+  <section class="snake-card" aria-label="Trò chơi rắn săn mồi">
+    <div class="snake-head"><span>🐍 Rắn săn mồi</span><span>Điểm: <span id="snakeScore">0</span></span></div>
+    <div class="snake-stage">
+      <canvas id="snakeCanvas" width="360" height="360" aria-label="Trò chơi rắn săn mồi"></canvas>
+      <div class="snake-overlay" id="snakeOverlay">
+        <strong id="snakeOverlayTitle">Chơi trong lúc chờ</strong>
+        <span id="snakeOverlayText">Vuốt hoặc dùng phím mũi tên</span>
+        <button id="snakeStart" type="button">Bắt đầu</button>
+      </div>
+    </div>
+    <p class="snake-hint">Vuốt trên màn hình hoặc dùng phím mũi tên. Trò chơi không ảnh hưởng việc chờ của bạn.</p>
+  </section>
+
+  <p class="redirect-error" id="redirectError" hidden></p>
+</div>
+
+<div class="queue-warning" id="queueWarning" hidden>
+  <div class="queue-warning-card" role="dialog" aria-modal="true" aria-labelledby="queueWarningTitle">
+    <h2 id="queueWarningTitle">Hàng chờ đang đầy</h2>
+    <p>Hiện có <strong id="warningQueue">…</strong> người đang chờ. Bạn vui lòng đợi thêm một chút, trang sẽ tự chuyển khi đến lượt.</p>
+    <button id="queueWarningClose" type="button">Tiếp tục chờ</button>
+  </div>
+</div>
+
+<script src="assets/config.js"></script>
+<script src="assets/redirect.js"></script>
+</body>
+</html>

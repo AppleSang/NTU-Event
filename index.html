@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="vi" class="ui-off">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f5f5f7" />
+<meta name="description" content="NTU-Event · Bảng tin hoạt động ngoại khóa của Trường Đại học Nha Trang." />
+<meta name="apple-mobile-web-app-title" content="NTU-Event" />
+<title>NTU-Event · Hoạt động ngoại khóa</title>
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body data-page="activities">
+<div id="loadingScreen" class="loading-screen" role="status" aria-live="polite">
+  <p class="loading-title">Đang tải dữ liệu…</p>
+  <div class="loading-logo">
+    <img src="assets/ntu-logo-192.png" width="192" height="192" alt="NTU" />
+  </div>
+  <p id="loadingTip" class="loading-tip">Đang chuẩn bị…</p>
+</div>
+<script>
+try {
+  if (localStorage.getItem('ntu-ui-effects') === 'on') document.documentElement.classList.remove('ui-off');
+} catch {}
+</script>
+<div class="ambient" aria-hidden="true">
+  <span class="glow glow-a"></span>
+  <span class="glow glow-b"></span>
+  <span class="glow glow-c"></span>
+  <canvas class="starfield" id="starfield" aria-hidden="true"></canvas>
+</div>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <img src="assets/ntu-logo-192.png" width="192" height="192" alt="Logo Trường Đại học Nha Trang" />
+      </div>
+      <div class="brand-copy">
+        <h1>NTU-Event</h1>
+        <p class="brand-sub">Hoạt động ngoại khóa</p>
+      </div>
+    </div>
+    <nav class="topnav" aria-label="Điều hướng chính">
+      <span class="nav-indicator" aria-hidden="true"></span>
+      <a class="nav-link" href="index.html" aria-current="page">Hoạt động</a>
+      <a class="nav-link" href="ung-ho.html">Ủng hộ</a>
+      <a class="nav-link" href="faq.html">FAQ</a>
+      <a class="nav-link" href="phap-ly.html">Pháp lý</a>
+    </nav>
+    <div class="actions">
+      <button class="refresh" id="refresh" type="button" aria-label="Làm mới bảng tin" title="Làm mới bảng tin">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M6.1 9a7 7 0 0 1 11.6-2L20 12"/><path d="M17.9 15a7 7 0 0 1-11.6 2L4 12"/></svg>
+        <span>Làm mới</span>
+      </button>
+      <button class="ui-toggle" id="uiToggle" type="button" role="switch" aria-checked="false" aria-label="Bật giao diện đẹp" title="Bật giao diện đẹp">
+        <span class="ui-toggle-track" aria-hidden="true"><span class="ui-toggle-knob"></span></span>
+        <span class="ui-toggle-label">Giao diện đẹp</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="feed" id="feed">
+    <section class="view" id="view-activities">
+      <div class="grid" id="grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="footer" aria-label="Made with fish for NTU">
+    <div class="footer-queue" id="footerQueue" hidden><span class="queue-dot" aria-hidden="true"></span><span>Hàng chờ: <strong id="queueValue">—</strong></span></div>
+    <div class="footer-made">Made with <span class="fish" aria-hidden="true">🐟</span> for <a href="https://ntu.edu.vn/" target="_blank" rel="noopener noreferrer">NTU</a></div>
+  </footer>
+</div>
+
+<div id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+
+<div class="qr-modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle" hidden>
+  <div class="qr-backdrop" data-close-modal></div>
+  <div class="qr-dialog">
+    <button class="qr-close" id="qrClose" type="button" aria-label="Đóng mã QR">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="qr-eyebrow"><span class="dot" id="qrModalDot"></span><span id="qrModalKind">Check-in</span></div>
+    <h2 id="qrModalTitle">Mã QR</h2>
+    <div class="qr-frame"><img id="qrModalImg" alt="Mã QR" /></div>
+    <div class="qr-actions">
+      <a class="qr-open-link" id="qrModalLink" href="#" target="_blank" rel="noopener">
+        Mở liên kết
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+      </a>
+    </div>
+    <p class="qr-hint">Quét mã bằng ứng dụng của trường hoặc mở liên kết trực tiếp.</p>
+  </div>
+</div>
+
+<div class="detail-modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
+  <div class="detail-backdrop" data-detail-close></div>
+  <div class="detail-dialog">
+    <div class="detail-hero no-thumb" id="detailHero">
+      <img class="detail-hero-bg" id="detailHeroBg" alt="" aria-hidden="true" />
+      <img class="detail-hero-img" id="detailHeroImg" alt="" />
+      <div class="detail-hero-shade"></div>
+      <span class="pill detail-status status-unknown" id="detailStatus" aria-live="polite"><span class="dot"></span><span id="detailStatusText"></span></span>
+      <button class="qr-close detail-close" id="detailClose" type="button" aria-label="Đóng chi tiết">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="detail-body">
+      <h2 class="detail-title" id="detailTitle"></h2>
+      <p class="detail-timer" id="detailTimer" aria-live="polite"></p>
+      <span class="detail-points" id="detailPoints"></span>
+      <dl class="detail-grid" id="detailGrid"></dl>
+      <div class="detail-description" id="detailDescription" hidden></div>
+      <div class="detail-teacher-card" id="detailTeacher" hidden></div>
+      <div class="detail-audience-card" id="detailAudience" hidden></div>
+      <div class="detail-participants" id="detailParticipants"></div>
+      <div class="detail-actions" id="detailActions"></div>
+    </div>
+  </div>
+</div>
+
+<dialog class="ui-warning" id="uiWarning" aria-labelledby="uiWarningTitle">
+  <h2 id="uiWarningTitle">Bật giao diện đẹp?</h2>
+  <p>Giao diện đẹp dùng nhiều hiệu ứng đổ bóng, blur và chuyển động. Việc bật lại có thể làm GPU/CPU tăng tải đáng kể, đặc biệt trên máy yếu.</p>
+  <div class="ui-warning-actions">
+    <button type="button" data-ui-cancel>Giữ giao diện nhẹ</button>
+    <button type="button" class="primary" data-ui-confirm>Vẫn bật</button>
+  </div>
+</dialog>
+
+<script src="assets/config.js"></script>
+<script src="assets/qrcode-generator.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

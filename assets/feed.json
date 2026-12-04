@@ -1,0 +1,147 @@
+{
+  "updatedAt": "2026-12-03T03:08:07.433Z",
+  "source": "https://ntu.connections.vn/t/390/Bang-quan-tri-thong-tin-HDNK?tab=khonggian",
+  "count": 4,
+  "items": [
+    {
+      "id": "sZsQor3",
+      "title": "Chương trình truyền thông phòng, chống HIV/AIDS",
+      "url": "https://ntu.connections.vn/s/sZsQor3/Chuong-trinh-truyen-thong-phong-chong-HIVAIDS",
+      "thumbnail": "assets/cover-default.webp",
+      "badge": "Còn 0 ngày",
+      "status": "upcoming",
+      "daysLeft": 0,
+      "registered": false,
+      "detail": {
+        "title": "Chương trình truyền thông phòng, chống HIV/AIDS",
+        "category": null,
+        "eligibility": null,
+        "format": null,
+        "timeRange": {
+          "start": "07:30, 04/12/2026",
+          "end": "11:30, 04/12/2026",
+          "startTime": "07:30",
+          "endTime": "11:30"
+        },
+        "registrationWindow": null,
+        "registrationDeadline": null,
+        "participants": "∞",
+        "maxParticipants": null,
+        "location": "Hội trường 3",
+        "unit": null,
+        "teacher": null,
+        "audience": null,
+        "points": null,
+        "mandatory": "Không bắt buộc",
+        "unlimitedParticipants": true,
+        "checkinUrl": "https://qr-ntu.connections.com.vn/?hdnk=hdnkaW43MzkzMTQ5",
+        "checkoutUrl": null
+      }
+    },
+    {
+      "id": "8PHd4DE",
+      "title": "Cổ vũ Cuộc thi tiếng Anh chuyên ngành du lịch năm 2026 – Bảng A",
+      "url": "https://ntu.connections.vn/s/8PHd4DE/Co-vu-Cuoc-thi-tieng-Anh-chuyen-nganh-du-lich-nam-2026-Bang-A",
+      "thumbnail": "assets/cover-default.webp",
+      "badge": "Đang diễn ra",
+      "status": "live",
+      "daysLeft": null,
+      "registered": false,
+      "detail": {
+        "title": "Cổ vũ Cuộc thi tiếng Anh chuyên ngành du lịch năm 2026 – Bảng A",
+        "category": null,
+        "eligibility": null,
+        "format": null,
+        "timeRange": {
+          "start": "08:10, 03/12/2026",
+          "end": "11:10, 03/12/2026",
+          "startTime": "08:10",
+          "endTime": "11:10"
+        },
+        "registrationWindow": "20:10, 01/12/2026 → 23:10, 02/12/2026",
+        "registrationDeadline": "23:10:00 02/12/2026",
+        "participants": "∞",
+        "maxParticipants": null,
+        "location": "Hội trường 1",
+        "unit": null,
+        "teacher": null,
+        "audience": null,
+        "points": "2 điểm",
+        "mandatory": "Không bắt buộc",
+        "unlimitedParticipants": true,
+        "checkinUrl": "https://qr-ntu.connections.com.vn/?hdnk=hdnkaW43MzU1MDUy",
+        "checkoutUrl": null
+      }
+    },
+    {
+      "id": "vrv29ta",
+      "title": "Trường TS&KHSS cử tham dự Chương trình truyền thông phòng, chống HIV/AIDS",
+      "url": "https://ntu.connections.vn/s/vrv29ta/Truong-TSKHSS-cu-tham-du-Chuong-trinh-truyen-thong-phong-chong-HIVAIDS",
+      "thumbnail": "assets/cover-default.webp",
+      "badge": "Còn 0 ngày",
+      "status": "upcoming",
+      "daysLeft": 0,
+      "registered": true,
+      "detail": {
+        "title": "Trường TS&KHSS cử tham dự Chương trình truyền thông phòng, chống HIV/AIDS",
+        "category": null,
+        "eligibility": null,
+        "format": null,
+        "timeRange": {
+          "start": "07:30, 04/12/2026",
+          "end": "11:30, 04/12/2026",
+          "startTime": "07:30",
+          "endTime": "11:30"
+        },
+        "registrationWindow": "13:06, 01/12/2026 → 09:45, 02/12/2026",
+        "registrationDeadline": "09:45:00 02/12/2026",
+        "participants": null,
+        "maxParticipants": "50",
+        "location": "Hội trường 3",
+        "unit": null,
+        "teacher": null,
+        "audience": null,
+        "points": "2 điểm",
+        "mandatory": "Bắt buộc",
+        "unlimitedParticipants": false,
+        "checkinUrl": "https://qr-ntu.connections.com.vn/?hdnk=hdnkaW43MzM3NDU5",
+        "checkoutUrl": "https://qr-ntu.connections.com.vn/?hdnk=hdnkb3V0NzMzNzQ1OQ=="
+      }
+    },
+    {
+      "id": "w5s4I3I",
+      "title": "Tân Sinh viên CNOT đi tham quan doanh nghiệp",
+      "url": "https://ntu.connections.vn/s/w5s4I3I/Tan-Sinh-vien-CNOT-di-tham-quan-doanh-nghiep",
+      "thumbnail": "assets/cover-default.webp",
+      "badge": "Đang diễn ra",
+      "status": "live",
+      "daysLeft": null,
+      "registered": false,
+      "detail": {
+        "title": "Tân Sinh viên CNOT đi tham quan doanh nghiệp",
+        "category": null,
+        "eligibility": null,
+        "format": null,
+        "timeRange": {
+          "start": "07:00, 28/11/2026",
+          "end": "11:11, 06/12/2026",
+          "startTime": "07:00",
+          "endTime": "11:11"
+        },
+        "registrationWindow": null,
+        "registrationDeadline": null,
+        "participants": "∞",
+        "maxParticipants": null,
+        "location": null,
+        "unit": null,
+        "teacher": null,
+        "audience": null,
+        "points": "2 điểm",
+        "mandatory": "Không bắt buộc",
+        "unlimitedParticipants": true,
+        "checkinUrl": null,
+        "checkoutUrl": "https://qr-ntu.connections.com.vn/?hdnk=hdnkb3V0NzMxNzU0Nw=="
+      }
+    }
+  ]
+}

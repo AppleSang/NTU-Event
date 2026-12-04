@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="vi" class="ui-off">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f5f5f7" />
+<meta name="description" content="Ủng hộ NTU-Event — dự án cá nhân theo dõi hoạt động ngoại khóa NTU." />
+<meta name="apple-mobile-web-app-title" content="NTU-Event" />
+<title>NTU-Event · Ủng hộ dự án</title>
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body data-page="support">
+<script>
+try {
+  if (localStorage.getItem('ntu-ui-effects') === 'on') document.documentElement.classList.remove('ui-off');
+} catch {}
+</script>
+<div class="ambient" aria-hidden="true">
+  <span class="glow glow-a"></span>
+  <span class="glow glow-b"></span>
+  <span class="glow glow-c"></span>
+  <canvas class="starfield" id="starfield" aria-hidden="true"></canvas>
+</div>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <img src="assets/ntu-logo-192.png" width="192" height="192" alt="Logo Trường Đại học Nha Trang" />
+      </div>
+      <div class="brand-copy">
+        <h1>NTU-Event</h1>
+        <p class="brand-sub">Hoạt động ngoại khóa</p>
+      </div>
+    </div>
+    <nav class="topnav" aria-label="Điều hướng chính">
+      <span class="nav-indicator" aria-hidden="true"></span>
+      <a class="nav-link" href="index.html">Hoạt động</a>
+      <a class="nav-link" href="ung-ho.html" aria-current="page">Ủng hộ</a>
+      <a class="nav-link" href="faq.html">FAQ</a>
+      <a class="nav-link" href="phap-ly.html">Pháp lý</a>
+    </nav>
+    <div class="actions">
+      <button class="ui-toggle" id="uiToggle" type="button" role="switch" aria-checked="false" aria-label="Bật giao diện đẹp" title="Bật giao diện đẹp">
+        <span class="ui-toggle-track" aria-hidden="true"><span class="ui-toggle-knob"></span></span>
+        <span class="ui-toggle-label">Giao diện đẹp</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="feed" id="feed">
+    <section class="view" id="view-support">
+      <div class="page-head">
+        <p class="page-eyebrow">Dự án cá nhân</p>
+        <h2 class="page-title">Ủng hộ NTU-Event</h2>
+        <p class="page-sub">Mỗi khoản ủng hộ nhỏ giúp trang tiếp tục chạy ổn định. Hoàn toàn tự nguyện — chỉ ủng hộ nếu bạn thấy trang hữu ích.</p>
+      </div>
+      <div class="support-layout">
+        <article class="panel donate-card">
+          <h2>Quét QR để ủng hộ</h2>
+          <div class="donate-qr" id="donateQrWrap">
+            <img id="donateQr" alt="Mã QR ủng hộ dự án NTU-Event" />
+          </div>
+          <p class="donate-note">Mở ứng dụng ngân hàng bất kỳ, chọn quét QR và kiểm tra thông tin trước khi chuyển khoản.</p>
+          <code class="donate-ref">Mọi sử ủng hộ đều là nguồn động lực lớn nhất mà các bạn NTU-er dành cho mình-AppleSang 🍎</code>
+        </article>
+        <article class="panel leaderboard-card">
+          <div class="leaderboard-head">
+            <div>
+              <h2>Bảng ủng hộ</h2>
+              <p class="leaderboard-sub">Những người đã ủng hộ dự án</p>
+            </div>
+            <div class="leaderboard-tools">
+              <span class="leaderboard-total" id="leaderboardTotal"></span>
+            </div>
+          </div>
+          <div id="leaderboard" aria-live="polite">
+            <p class="leader-empty">Đang tải…</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" aria-label="Made with fish for NTU">
+    <div class="footer-queue" id="footerQueue" hidden><span class="queue-dot" aria-hidden="true"></span><span>Hàng chờ: <strong id="queueValue">—</strong></span></div>
+    <div class="footer-made">Made with <span class="fish" aria-hidden="true">🐟</span> for <a href="https://ntu.edu.vn/" target="_blank" rel="noopener noreferrer">NTU</a></div>
+  </footer>
+</div>
+
+<div id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+
+<dialog class="ui-warning" id="uiWarning" aria-labelledby="uiWarningTitle">
+  <h2 id="uiWarningTitle">Bật giao diện đẹp?</h2>
+  <p>Giao diện đẹp dùng nhiều hiệu ứng đổ bóng, blur và chuyển động. Việc bật lại có thể làm GPU/CPU tăng tải đáng kể, đặc biệt trên máy yếu.</p>
+  <div class="ui-warning-actions">
+    <button type="button" data-ui-cancel>Giữ giao diện nhẹ</button>
+    <button type="button" class="primary" data-ui-confirm>Vẫn bật</button>
+  </div>
+</dialog>
+
+<script src="assets/config.js"></script>
+<script src="assets/qrcode-generator.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
