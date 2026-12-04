@@ -1342,7 +1342,6 @@ if (qrModal || detailModal) {
   });
 }
 
-setupStarfield();
 setUiEnabled(uiEnabled(), false);
 if (uiToggle) {
   uiToggle.addEventListener('click', () => {

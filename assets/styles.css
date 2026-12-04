@@ -24,6 +24,10 @@
     --font-sans: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont,
       "Helvetica Neue", Arial, sans-serif;
     --font-mono: "SF Mono", Menlo, Monaco, Consolas, monospace;
+    --sea-bg:
+      radial-gradient(120% 90% at 10% 0%, rgba(170, 230, 255, 0.55), transparent 58%),
+      radial-gradient(90% 80% at 90% 8%, rgba(255, 255, 255, 0.9), transparent 60%),
+      linear-gradient(135deg, #e8f8ff 0%, #ffffff 42%, #e2f6ff 72%, #ffffff 100%);
   }
   * { box-sizing: border-box; }
   html { height: 100%; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
@@ -32,7 +36,8 @@
     margin: 0;
     overflow: hidden;
     color: var(--apple-ink);
-    background: var(--apple-white);
+    background: var(--sea-bg);
+    background-attachment: fixed;
     font-family: var(--font-sans);
     color-scheme: light;
     -webkit-tap-highlight-color: transparent;
@@ -127,11 +132,11 @@
     z-index: 0;
     overflow: hidden;
     pointer-events: none;
-    background:
-      radial-gradient(120% 90% at 50% -10%, rgba(251, 251, 253, 0.8), transparent 60%),
-      var(--apple-white);
+    background: var(--sea-bg);
+    background-attachment: fixed;
   }
   .glow {
+    display: none;
     position: absolute;
     border-radius: 999px;
     filter: blur(64px);
@@ -175,14 +180,15 @@
     position: absolute;
     inset: 0;
     z-index: 1;
-    display: block;
+    display: none;
     width: 100%;
     height: 100%;
     pointer-events: none;
   }
 
-  html.ui-off body { background: #fff; }
-  html.ui-off .ambient { background: #fff; }
+  html.ui-off,
+  html.ui-off body { background: var(--sea-bg) !important; }
+  html.ui-off .ambient { background: var(--sea-bg) !important; }
   html.ui-off .glow,
   html.ui-off .starfield { display: none; }
 
@@ -513,6 +519,7 @@
     z-index: 0;
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     justify-content: center;
     gap: 20px;
     overflow: hidden;
@@ -523,6 +530,7 @@
   .watermark-line {
     display: block;
     flex: 0 0 auto;
+    width: max-content;
     white-space: nowrap;
     font-size: 22px;
     font-weight: 800;
@@ -538,20 +546,20 @@
     animation: watermark-gradient 4s linear infinite alternate;
   }
   .watermark-line.down {
-    animation: watermark-down 9s linear infinite alternate,
+    animation: watermark-left 14s linear infinite,
       watermark-gradient 4s linear infinite alternate;
   }
   .watermark-line.up {
-    animation: watermark-up 9s linear infinite alternate,
+    animation: watermark-right 14s linear infinite,
       watermark-gradient 4s linear infinite alternate;
   }
-  @keyframes watermark-down {
-    from { transform: translateY(-28px); }
-    to { transform: translateY(28px); }
+  @keyframes watermark-left {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
   }
-  @keyframes watermark-up {
-    from { transform: translateY(28px); }
-    to { transform: translateY(-28px); }
+  @keyframes watermark-right {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
   }
   @keyframes watermark-gradient {
     from { background-position: 0% 50%; }
@@ -1603,10 +1611,10 @@
   /* Giao diện nhẹ: tắt toàn bộ hiệu ứng tốn GPU (đổ bóng, blur, animation). */
   html.ui-off,
   html.ui-off body {
-    background: #fff !important;
+    background: var(--sea-bg) !important;
   }
   html.ui-off body { color: var(--apple-ink); }
-  html.ui-off .ambient { background: #fff !important; }
+  html.ui-off .ambient { background: var(--sea-bg) !important; }
   html.ui-off .glow,
   html.ui-off .starfield,
   html.ui-off .thumb-bg,
@@ -1637,12 +1645,16 @@
     animation: watermark-gradient 4s linear infinite alternate !important;
   }
   html.ui-off .watermark-line.down {
-    animation: watermark-down 9s linear infinite alternate,
+    animation: watermark-left 14s linear infinite,
       watermark-gradient 4s linear infinite alternate !important;
   }
   html.ui-off .watermark-line.up {
-    animation: watermark-up 9s linear infinite alternate,
+    animation: watermark-right 14s linear infinite,
       watermark-gradient 4s linear infinite alternate !important;
+  }
+  html.ui-off .redirect-top .brand-mark,
+  html.ui-off .welcome-overlay img {
+    animation: ntu-logo-bounce 1.6s ease-in-out infinite !important;
   }
   html.ui-off .topbar,
   html.ui-off .card,
@@ -1754,11 +1766,18 @@
   .feed { animation: ntu-page-in 0.34s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 
   /* Trang chờ điểm danh */
+  @keyframes ntu-logo-bounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    30% { transform: translateY(-7px) scale(1.04); }
+    55% { transform: translateY(1px) scale(0.98); }
+    75% { transform: translateY(-3px) scale(1.01); }
+  }
   body.redirect-page {
     height: auto;
     min-height: 100%;
     overflow: auto;
-    background: #f5f5f7;
+    background: var(--sea-bg);
+    background-attachment: fixed;
   }
   .redirect-wrap {
     width: min(100% - 32px, 760px);
@@ -1771,9 +1790,13 @@
     gap: 12px;
     padding: 8px 2px 18px;
   }
-  .redirect-top .brand { display: flex; gap: 10px; }
-  .redirect-top .brand-mark { width: 38px; height: 38px; }
-  .redirect-top .brand h1 { font-size: 18px; }
+  .redirect-top .brand { display: flex; align-items: center; gap: 14px; }
+  .redirect-top .brand-mark {
+    width: 76px;
+    height: 76px;
+    animation: ntu-logo-bounce 1.6s ease-in-out infinite;
+  }
+  .redirect-top .brand h1 { font-size: 22px; }
   .redirect-event {
     margin: 0 0 18px;
     color: var(--apple-muted);
@@ -1912,7 +1935,13 @@
     transition: opacity 0.45s ease, visibility 0.45s ease;
   }
   .welcome-overlay.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-  .welcome-overlay img { width: 64px; height: 64px; border-radius: 999px; background: #fff; }
+  .welcome-overlay img {
+    width: 96px;
+    height: 96px;
+    border-radius: 999px;
+    background: #fff;
+    animation: ntu-logo-bounce 1.6s ease-in-out infinite;
+  }
   .welcome-overlay p { max-width: 460px; margin: 0; font-size: clamp(17px, 3.8vw, 22px); font-weight: 650; line-height: 1.45; letter-spacing: -0.02em; }
   .welcome-overlay small { color: rgba(255, 255, 255, 0.62); font-size: 12px; }
   .queue-warning {
@@ -1973,4 +2002,7 @@
     .redirect-wrap { width: min(100% - 20px, 760px); padding-top: 12px; }
     .redirect-card { padding: 16px; border-radius: 22px; gap: 12px; }
     .redirect-top { padding-bottom: 12px; }
+    .redirect-top .brand-mark { width: 60px; height: 60px; }
+    .redirect-top .brand h1 { font-size: 20px; }
+    .welcome-overlay img { width: 84px; height: 84px; }
   }
