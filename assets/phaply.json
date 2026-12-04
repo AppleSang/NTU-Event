@@ -1,0 +1,30 @@
+{
+  "updatedAt": "04/12/2026",
+  "cards": [
+    {
+      "title": "Miễn trừ trách nhiệm",
+      "html": "<p>Thông tin trên NTU-Event chỉ mang tính tham khảo. Trang không đảm bảo dữ liệu luôn đầy đủ, chính xác hoặc cập nhật kịp thời. Quyết định tham gia hoạt động dựa trên thông báo chính thức của trường.</p>"
+    },
+    {
+      "title": "Không liên kết chính thức",
+      "html": "<p>Đây là dự án cá nhân, không phải website, ứng dụng hay kênh truyền thông chính thức của Trường Đại học Nha Trang. Tên và logo NTU thuộc về trường.</p>"
+    },
+    {
+      "title": "Dữ liệu và quyền riêng tư",
+      "html": "<ul><li>Trang không yêu cầu bạn nhập tài khoản hay mật khẩu.</li><li>Không lưu thông tin đăng nhập của người dùng.</li><li>Trình duyệt chỉ lưu tùy chọn giao diện trong localStorage.</li><li>Token hàng chờ được giữ ở phía máy chủ, không công khai.</li></ul>"
+    },
+    {
+      "title": "Ủng hộ tự nguyện",
+      "html": "<p>Ủng hộ là tự nguyện và không hoàn lại. Khoản chuyển khoản đi đến tài khoản cá nhân của người duy trì dự án, không phải tài khoản của trường. Vui lòng kiểm tra kỹ thông tin trên mã QR trước khi chuyển.</p>"
+    },
+    {
+      "title": "Bản quyền và thương hiệu",
+      "html": "<p>Mã nguồn và giao diện thuộc dự án cá nhân. Dữ liệu, tên gọi và nhận diện thương hiệu của trường thuộc quyền của Trường Đại học Nha Trang. Trang không dùng cho mục đích thương mại.</p>"
+    },
+    {
+      "title": "Liên hệ",
+      "html": "<p>Báo lỗi, góp ý hoặc yêu cầu gỡ nội dung qua <a href=\"https://github.com/applesang\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/applesang</a>. Các yêu cầu liên quan đến dữ liệu sẽ được ưu tiên xử lý.</p>"
+    }
+  ],
+  "note": "Việc tiếp tục sử dụng trang đồng nghĩa với việc bạn đã đọc và hiểu các lưu ý trên."
+}
