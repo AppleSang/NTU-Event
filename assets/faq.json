@@ -1,30 +1,38 @@
 [
   {
     "question": "NTU-Event là gì?",
-    "answer": "<p>NTU-Event là trang xem hoạt động ngoại khóa dành cho sinh viên Trường Đại học Nha Trang. Trang tổng hợp thông tin từ cổng hoạt động của trường, kèm mã QR check-in/check-out và trạng thái diễn ra.</p>"
+    "answer": "<p>NTU-Event là trang xem hoạt động ngoại khóa dành cho sinh viên Trường Đại học Nha Trang. Trang tổng hợp thông tin từ <a href=\"https://ntu.connections.vn\" target=\"_blank\" rel=\"noopener noreferrer\">NTU Connections</a>, kèm mã QR check-in/check-out và trạng thái diễn ra.</p>"
   },
   {
     "question": "Dữ liệu được lấy từ đâu?",
-    "answer": "<p>Dữ liệu được đọc từ cổng thông tin hoạt động của trường bằng một phiên đăng nhập cá nhân. Trang chỉ hiển thị thông tin công khai trong phạm vi tài khoản có thể xem.</p>"
+    "answer": "<p>Dữ liệu được đọc từ <a href=\"https://ntu.connections.vn\" target=\"_blank\" rel=\"noopener noreferrer\">NTU Connections</a>. Trang chỉ hiển thị thông tin công khai trong phạm vi mọi người có thể xem.</p>"
   },
   {
     "question": "Vì sao có hoạt động tôi không thấy trên trang?",
-    "answer": "<p>Hoạt động có thể chưa được công bố, đã bị ẩn với tài khoản của bạn, hoặc dữ liệu chưa kịp cập nhật. Hãy kiểm tra lại trên cổng chính thức của trường để chắc chắn.</p>"
+    "answer": "<p>Hoạt động có thể chưa được công bố hoặc dữ liệu chưa kịp cập nhật.</p>"
   },
   {
     "question": "Hàng chờ ở footer là gì?",
-    "answer": "<p>Đó là số người đang chờ trong hệ thống check-in của trường tại thời điểm gần nhất. Trang cập nhật khoảng 10 giây một lần; nếu không lấy được số liệu, phần này sẽ tự ẩn.</p>"
+    "answer": "<p>Đó là số người đang chờ trong hệ thống điểm danh của trường tại thời điểm gần nhất.</p>"
+  },
+  {
+    "question": "Vậy hàng chờ có ý nghĩa gì?",
+    "answer": "<p>Vì hệ thống hàng chờ hiện tại của trường có một lỗi khiến bạn bị kẹt mãi mà không biết đến khi nào tới lượt mình. Và mình có cho thêm trò chơi để giải trí một chút khi chờ đợi.</p>"
+  },
+ {
+    "question": "Có mã QR để điểm danh vậy tôi được cộng điểm rèn luyện ư?",
+    "answer": "<p>Không. Bạn vẫn buộc phải tham gia sự kiện để có ảnh minh chứng.</p>"
   },
   {
     "question": "Ủng hộ dự án được dùng làm gì?",
-    "answer": "<p>Khoản ủng hộ được dùng cho chi phí duy trì máy chủ, tên miền và lưu trữ dữ liệu của dự án. Đây không phải khoản thu của trường và không bắt buộc.</p>"
+    "answer": "<p>Khoản ủng hộ được dùng cho chi phí duy trì máy chủ (backend), tên miền (và mua táo cho Táo ăn). Đây không phải khoản thu của trường và không bắt buộc.</p>"
   },
   {
     "question": "Trang có phải kênh chính thức của trường không?",
-    "answer": "<p>Không. NTU-Event là dự án cá nhân, không đại diện cho Trường Đại học Nha Trang. Thông tin chính thức luôn lấy từ cổng và thông báo của trường.</p>"
+    "answer": "<p>Không. NTU-Event là dự án cá nhân, không đại diện cho Trường Đại học Nha Trang.</p>"
   },
   {
     "question": "Muốn báo lỗi hoặc góp ý thì làm thế nào?",
-    "answer": "<p>Bạn có thể gửi email đến <a href=\"mailto:apple@anhsang.qzz.io\">apple@anhsang.qzz.io</a> hoặc mở issue trên <a href=\"https://github.com/applesang\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub của applesang</a>. Kèm theo ảnh chụp màn hình và tên hoạt động sẽ giúp việc kiểm tra nhanh hơn.</p>"
+    "answer": "<p>Bạn có thể gửi email đến <a href=\"mailto:apple@anhsang.qzz.io\">apple@anhsang.qzz.io</a> hoặc mở issue trên <a href=\"https://github.com/applesang\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub của AppleSang</a>. Kèm theo ảnh chụp màn hình và chi tiết vấn đề sẽ giúp việc kiểm tra nhanh hơn.</p>"
   }
 ]
