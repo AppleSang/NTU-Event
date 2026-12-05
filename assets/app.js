@@ -271,7 +271,7 @@ function initDonateQr() {
 function initDonateWatermark() {
   const layer = document.querySelector('.donate-watermark');
   if (!layer || layer.childElementCount) return;
-  const text = Array(8).fill('AppleSang').join(' · ');
+  const text = 'AppleSang · '.repeat(16);
   for (let i = 0; i < 18; i += 1) {
     const line = document.createElement('span');
     line.className = 'watermark-line ' + (i % 2 ? 'up' : 'down');
@@ -494,9 +494,10 @@ function setupStarfield() {
   const ctx = starfield.getContext('2d');
   if (!ctx) return;
   const stars = [
-    { color: '#5bc5f2', radius: 34, radiusFactor: 0.13, alpha: 0.34, x: 0.18, y: 0.22, ax: 0.055, ay: 0.04, sx: 0.063, sy: 0.087, px: 0.4, py: 1.3 },
-    { color: '#4753a4', radius: 19, radiusFactor: 0.0728, alpha: 0.26, x: 0.78, y: 0.64, ax: 0.07, ay: 0.05, sx: 0.052, sy: 0.071, px: 2.1, py: 0.7 }
+    { color: '#5bc5f2', radius: 34, radiusFactor: 0.13, alpha: 0.34, x: 0.16, y: 0.79, vx: 0.0102, vy: 0.0071, sx: 0.063, px: 0.4 },
+    { color: '#4753a4', radius: 19, radiusFactor: 0.0728, alpha: 0.26, x: 0.78, y: 0.64, vx: -0.0082, vy: 0.0092, sx: 0.052, px: 2.1 }
   ];
+  const driftSpeed = 1.22;
   let sprites = [];
   const lowPower = (navigator.hardwareConcurrency || 8) <= 4;
   const frameInterval = lowPower ? 1000 / 30 : 0;
@@ -524,14 +525,38 @@ function setupStarfield() {
     stars[0].radius = minSide * stars[0].radiusFactor;
     stars[1].radius = stars[0].radius * 0.56;
     buildSprites();
+    step(0);
+  }
+
+  function step(dt) {
+    stars.forEach((star) => {
+      star.x += star.vx * driftSpeed * dt;
+      star.y += star.vy * driftSpeed * dt;
+      const padX = Math.min(0.22, (star.radius + 18) / width);
+      const padY = Math.min(0.22, (star.radius + 18) / height);
+      if (star.x < padX) {
+        star.x = padX;
+        star.vx = Math.abs(star.vx);
+      } else if (star.x > 1 - padX) {
+        star.x = 1 - padX;
+        star.vx = -Math.abs(star.vx);
+      }
+      if (star.y < padY) {
+        star.y = padY;
+        star.vy = Math.abs(star.vy);
+      } else if (star.y > 1 - padY) {
+        star.y = 1 - padY;
+        star.vy = -Math.abs(star.vy);
+      }
+    });
   }
 
   function draw(t) {
     ctx.clearRect(0, 0, width, height);
     stars.forEach((star, index) => {
       if (!sprites[index]) return;
-      const x = (star.x + Math.sin(t * star.sx + star.px) * star.ax) * width;
-      const y = (star.y + Math.cos(t * star.sy + star.py) * star.ay) * height;
+      const x = star.x * width;
+      const y = star.y * height;
       const pulse = 0.5 + 0.5 * Math.sin(t * star.sx + star.px);
       const r = star.radius * (1 + (5 / 13) * pulse);
       ctx.globalAlpha = star.alpha * (0.86 + Math.sin(t * 0.23 + index) * 0.14);
@@ -550,8 +575,10 @@ function setupStarfield() {
     if (lowPower && now - lastFrame < frameInterval) return;
     lastFrame = now;
     if (!lastTick) lastTick = now;
-    elapsed += now - lastTick;
+    const delta = Math.min(now - lastTick, 50);
+    elapsed += delta;
     lastTick = now;
+    step(delta / 1000);
     draw(elapsed / 1000);
   }
 
@@ -1342,6 +1369,7 @@ if (qrModal || detailModal) {
   });
 }
 
+setupStarfield();
 setUiEnabled(uiEnabled(), false);
 if (uiToggle) {
   uiToggle.addEventListener('click', () => {
