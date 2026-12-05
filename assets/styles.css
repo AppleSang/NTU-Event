@@ -2011,3 +2011,9 @@
     .redirect-top .brand h1 { font-size: 20px; }
     .welcome-overlay img { width: 84px; height: 84px; }
   }
+  @media (prefers-reduced-motion: reduce) {
+    html .loading-logo img,
+    html.ui-off .loading-logo img {
+      animation: none !important;
+    }
+  }
