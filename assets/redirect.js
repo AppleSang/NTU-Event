@@ -1,4 +1,4 @@
-const API_BASE = window.NTU_API_BASE || 'http://127.0.0.1:12345';
+const API_BASE = window.NTU_API_BASE !== undefined ? window.NTU_API_BASE : 'http://127.0.0.1:12345';
 const apiUrl = (path) => API_BASE + path;
 const params = new URLSearchParams(location.search);
 const rawCode = params.get('code') || '';

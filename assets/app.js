@@ -1,5 +1,5 @@
 // URL backend API. Đổi trong assets/config.js khi deploy backend công khai.
-const API_BASE = window.NTU_API_BASE || 'http://127.0.0.1:12345';
+const API_BASE = window.NTU_API_BASE !== undefined ? window.NTU_API_BASE : 'http://127.0.0.1:12345';
 const state = { items: [], loading: false };
 const apiUrl = (path) => API_BASE + path;
 const imageUrl = (value) => {
@@ -662,6 +662,18 @@ function itemRange(item) {
   return { start, end, startText: range.start, endText: range.end };
 }
 
+function pruneExpiredItems(now) {
+  const stamp = now == null ? Date.now() : now;
+  const kept = [];
+  for (const item of state.items) {
+    if (statusInfo(item, stamp).kind === 'ended') continue;
+    kept.push(item);
+  }
+  const removed = state.items.length - kept.length;
+  if (removed) state.items = kept;
+  return removed;
+}
+
 function countdownText(ms) {
   if (ms <= 0) return 'Sắp diễn ra';
   const totalMinutes = Math.max(1, Math.ceil(ms / 60000));
@@ -745,10 +757,18 @@ function renderSkeleton() {
   grid.innerHTML = note + cards;
 }
 
+const SAD_FACE = [
+  '   .-"""""-.',
+  '  /  .   .  \\',
+  ' |    o o    |',
+  '  \\    ^    /',
+  "   `-------'",
+].join('\n');
+
 function renderState(kind, detail) {
-  let iconName = 'sparkles';
-  let title = 'Chưa có hoạt động nào';
-  let message = 'Bảng tin hiện chưa có hoạt động ngoại khóa nào. Hãy quay lại sau.';
+  let iconName = null;
+  let title = 'Không có sự kiện nào';
+  let message = 'Hiện chưa có sự kiện nào đang diễn ra. Hãy quay lại sau nhé.';
   let code = '';
 
   if (kind === 'login') {
@@ -769,7 +789,9 @@ function renderState(kind, detail) {
 
   grid.innerHTML =
     '<div class="state">' +
-      '<div class="state-icon">' + icon(iconName) + '</div>' +
+      (iconName
+        ? '<div class="state-icon">' + icon(iconName) + '</div>'
+        : '<pre class="state-ascii" aria-hidden="true">' + SAD_FACE + '</pre>') +
       '<h2>' + esc(title) + '</h2>' +
       '<p>' + esc(message) + '</p>' +
       (code ? '<code>' + esc(code) + '</code>' : '') +
@@ -989,6 +1011,10 @@ function updateDetailStatus() {
 function refreshStatusLabels() {
   if (!grid) return;
   const now = Date.now();
+  if (pruneExpiredItems(now)) {
+    render({ animate: false });
+    return;
+  }
   grid.querySelectorAll('[data-status-index]').forEach((pill) => {
     const index = Number(pill.getAttribute('data-status-index'));
     const item = state.items[index];
@@ -1076,6 +1102,7 @@ function cardHtml(item, index) {
 function render(options) {
   const animate = !options || options.animate !== false;
   grid.classList.toggle('no-anim', !animate);
+  pruneExpiredItems();
   if (!state.items.length) {
     closeDetail();
     renderState('empty');
