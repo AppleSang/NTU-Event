@@ -1,15 +1,7 @@
 // URL backend API. Đổi trong assets/config.js khi deploy backend công khai.
 const API_BASE = window.NTU_API_BASE !== undefined ? window.NTU_API_BASE : 'http://127.0.0.1:12345';
-const BLOCKED_URL = 'https://www.youtube.com/watch?v=mE22IOUbBCc';
 const state = { items: [], loading: false };
 const apiUrl = (path) => API_BASE + path;
-function redirectIfBlocked(res) {
-  if (res && res.type === 'opaqueredirect') {
-    window.location.replace(BLOCKED_URL);
-    return true;
-  }
-  return false;
-}
 const imageUrl = (value) => {
   const url = String(value || '');
   return url.startsWith('/api/thumb') ? API_BASE + url : url;
@@ -1251,10 +1243,8 @@ async function load(options) {
   try {
     const res = await fetch(apiUrl('/api/feed') + (force ? '?refresh=1' : ''), {
       cache: 'no-store',
-      redirect: 'manual',
       headers: { accept: 'application/json' }
     });
-    if (redirectIfBlocked(res)) return;
     const contentType = (res.headers.get('content-type') || '').toLowerCase();
     const isJson = contentType.includes('json');
     const data = isJson ? await res.json().catch(() => null) : null;
@@ -1306,10 +1296,8 @@ async function refreshQueue() {
   try {
     const res = await fetch(apiUrl('/api/queue'), {
       cache: 'no-store',
-      redirect: 'manual',
       headers: { accept: 'application/json' },
     });
-    if (redirectIfBlocked(res)) return;
     const data = (res.headers.get('content-type') || '').includes('json')
       ? await res.json().catch(() => null)
       : null;

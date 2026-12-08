@@ -1,13 +1,5 @@
 const API_BASE = window.NTU_API_BASE !== undefined ? window.NTU_API_BASE : 'http://127.0.0.1:12345';
-const BLOCKED_URL = 'https://www.youtube.com/watch?v=mE22IOUbBCc';
 const apiUrl = (path) => API_BASE + path;
-function redirectIfBlocked(res) {
-  if (res && res.type === 'opaqueredirect') {
-    window.location.replace(BLOCKED_URL);
-    return true;
-  }
-  return false;
-}
 const params = new URLSearchParams(location.search);
 const rawCode = params.get('code') || '';
 
@@ -111,10 +103,8 @@ async function loadEventTitle() {
   try {
     const res = await fetch(apiUrl('/api/event?code=' + encodeURIComponent(codeInfo.code)), {
       cache: 'no-store',
-      redirect: 'manual',
       headers: { accept: 'application/json' },
     });
-    if (redirectIfBlocked(res)) return;
     const data = (res.headers.get('content-type') || '').includes('json')
       ? await res.json().catch(() => null)
       : null;
@@ -200,10 +190,8 @@ async function refreshQueue() {
   try {
     const res = await fetch(apiUrl('/api/queue'), {
       cache: 'no-store',
-      redirect: 'manual',
       headers: { accept: 'application/json' },
     });
-    if (redirectIfBlocked(res)) return;
     const data = (res.headers.get('content-type') || '').includes('json')
       ? await res.json().catch(() => null)
       : null;
