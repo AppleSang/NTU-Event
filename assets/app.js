@@ -6,10 +6,30 @@ const imageUrl = (value) => {
   const url = String(value || '');
   return url.startsWith('/api/thumb') ? API_BASE + url : url;
 };
+function formatFooterUpdated(value) {
+  const timestamp = new Date(value).getTime();
+  if (!Number.isFinite(timestamp)) return '';
+  const local = new Date(timestamp + VN_OFFSET_MS);
+  const pad = (part) => String(part).padStart(2, '0');
+  return pad(local.getUTCDate()) + '/' + pad(local.getUTCMonth() + 1) + '-' +
+    pad(local.getUTCHours()) + ':' + pad(local.getUTCMinutes());
+}
+function setFooterUpdated(value) {
+  if (!footerUpdated) return;
+  const formatted = formatFooterUpdated(value);
+  if (!formatted) {
+    footerUpdated.hidden = true;
+    footerUpdated.textContent = '';
+    return;
+  }
+  footerUpdated.textContent = 'Cập nhật lần cuối: ' + formatted;
+  footerUpdated.hidden = false;
+}
 const grid = document.getElementById('grid');
 const feed = document.getElementById('feed');
 const starfield = document.getElementById('starfield');
 const footerQueue = document.getElementById('footerQueue');
+const footerUpdated = document.getElementById('footerUpdated');
 const queueValue = document.getElementById('queueValue');
 const refreshBtn = document.getElementById('refresh');
 const uiToggle = document.getElementById('uiToggle');
@@ -1277,6 +1297,7 @@ async function load(options) {
     }
 
     state.items = data.items;
+    setFooterUpdated(data.updatedAt);
     render({ animate: !silent });
     if (force && !silent) toast('Đã làm mới bảng tin.', 'success');
   } catch {
@@ -1290,6 +1311,21 @@ async function load(options) {
       refreshBtn.classList.remove('is-loading');
     }
   }
+}
+
+async function refreshFooterUpdated() {
+  if (!footerUpdated) return;
+  try {
+    const res = await fetch(apiUrl('/api/status'), {
+      cache: 'no-store',
+      headers: { accept: 'application/json' },
+    });
+    const data = (res.headers.get('content-type') || '').includes('json')
+      ? await res.json().catch(() => null)
+      : null;
+    const refresh = data && data.refresh;
+    setFooterUpdated(refresh && (refresh.updatedAt || refresh.lastSuccessAt));
+  } catch {}
 }
 
 async function refreshQueue() {
@@ -1435,4 +1471,6 @@ if (isActivities) {
 }
 refreshQueue();
 setInterval(refreshQueue, 10000);
+refreshFooterUpdated();
+setInterval(refreshFooterUpdated, 5 * 60 * 1000);
 
